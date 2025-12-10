@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Aktuelle Uhrzeit</title>
+	<style>
+		body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:3rem;text-align:center}
+		#time{font-size:3rem;font-weight:600}
+	</style>
+</head>
+<body>
+	<div id="time">lade...</div>
+	<script>
+		async function fetchTime(){
+			try{
+				const res = await fetch('/api/time');
+				if(!res.ok) throw new Error(res.status + ' ' + res.statusText);
+				const data = await res.json();
+				document.getElementById('time').textContent = data.time;
+			}catch(e){
+				document.getElementById('time').textContent = 'Fehler';
+				console.error(e);
+			}
+		}
+		fetchTime();
+		setInterval(fetchTime, 1000);
+	</script>
+</body>
+</html>
