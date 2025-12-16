@@ -29,7 +29,7 @@ resource "digitalocean_kubernetes_cluster" "cluster" {
   node_pool {
     name       = "workers"
     size       = "s-2vcpu-4gb"
-    node_count = 1
+    node_count = 3
   }
 }
 
